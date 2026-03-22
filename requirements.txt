@@ -1,0 +1,19 @@
+# FunASR ASR Skill 依赖
+# 安装命令: pip install -r requirements.txt
+
+# 核心 ASR 引擎
+funasr>=1.1.0
+
+# 深度学习框架（CPU 版本；如需 GPU，请参考 PyTorch 官网安装对应 CUDA 版本）
+torch>=1.13
+torchaudio>=0.13
+
+# 模型下载
+modelscope>=1.9.0
+huggingface_hub>=0.20.0
+
+# 音频处理
+soundfile>=0.12.0
+
+# 可选：ffmpeg-python（用于格式转换辅助；主要依赖系统 ffmpeg 命令）
+# ffmpeg-python>=0.2.0

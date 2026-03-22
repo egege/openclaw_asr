@@ -1,0 +1,39 @@
+[project]
+name = "openclaw-asr"
+version = "0.1.0"
+description = "OpenClaw ASR Skill — 基于 FunASR 的多渠道本地语音识别技能"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+
+dependencies = [
+    "funasr>=1.1.0",
+    "torch>=1.13",
+    "torchaudio>=0.13",
+    "modelscope>=1.9.0",
+    "huggingface_hub>=0.20.0",
+    "soundfile>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-mock>=3.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+asr-transcribe = "scripts.transcribe:main"
+asr-status = "scripts.check_status:main"
+asr-install = "scripts.install:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
