@@ -58,3 +58,35 @@ python scripts/asr_sense_server.py
 python scripts/transcribe_sense.py audios/6064370344159796539.wav
 python scripts/transcribe_nano.py audios/6064370344159796539.wav
 ```
+
+### 4. 配置openclaw
+``` sh
+cd ~/.openclaw
+## 修改配置文件
+vim openclaw.json
+```
+
+在tools下新增这个media配置
+
+``` json
+"media": {
+    "audio": {
+    "enabled": true,
+    "maxBytes": 20971520,
+    "models": [
+        {
+        "type": "cli",
+        "command": "python",
+        "args": [
+            // 改成自己的项目目录
+            "/openclaw_asr/scripts/transcribe_nano.py",
+            "{{MediaPath}}"
+        ],
+        "timeoutSeconds": 45
+        }
+    ],
+    "echoTranscript": true,
+    "echoFormat": "📝 \"{transcript}\""
+    }
+}
+```
